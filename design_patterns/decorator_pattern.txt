@@ -1,0 +1,19 @@
+@startuml
+interface Component
+class ConcreteComponent
+interface Decorator
+class ConcreteDecoratorA
+class ConcreteDecoratorB
+
+Component <|.. ConcreteComponent
+Component <|.. Decorator
+Decorator <|.. ConcreteDecoratorA
+Decorator <|.. ConcreteDecoratorB
+Component : methodA()
+ConcreteComponent : methodA()
+Decorator : methodA()
+ConcreteDecoratorA : Component wrappedComponent
+ConcreteDecoratorA : methodA()
+ConcreteDecoratorB : Component wrappedComponent
+ConcreteDecoratorB : methodA()
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+interface FlyBehaviour
+class FlyBehaviour
+class FlyShortHops
+class NoFly
+FlyBehaviour <|.. FlyLongDistance
+FlyBehaviour <|.. FlyShortHops
+FlyBehaviour <|.. NoFly
+class Duck
+FlyBehaviour "1" -* "1" Duck
+@enduml

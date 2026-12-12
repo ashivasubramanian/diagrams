@@ -1,0 +1,13 @@
+@startuml
+interface Subject
+interface Observer
+Subject : registerObserver()
+Subject : removeObserver()
+Subject : notifyObservers()
+Observer : update()
+Subject "uses" -> Observer
+class ConcreteSubject
+class ConcreteObserver
+Subject <|.. ConcreteSubject
+Observer <|.. ConcreteObserver
+@enduml

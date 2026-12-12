@@ -1,0 +1,14 @@
+@startuml
+interface Product
+class ConcreteProduct
+Product <|.. ConcreteProduct
+abstract Creator
+Creator : someMethod()
+Creator : {abstract} Product factoryMethod()
+class ConcreteCreatorA
+class ConcreteCreatorB
+ConcreteCreatorA : Product factoryMethod()
+ConcreteCreatorB : Product factoryMethod()
+Creator <|.. ConcreteCreatorA
+Creator <|.. ConcreteCreatorB
+@enduml

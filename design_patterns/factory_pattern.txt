@@ -1,14 +1,24 @@
 @startuml
 interface Product
-class ConcreteProduct
-Product <|.. ConcreteProduct
-abstract Creator
-Creator : someMethod()
-Creator : {abstract} Product factoryMethod()
-class ConcreteCreatorA
-class ConcreteCreatorB
-ConcreteCreatorA : Product factoryMethod()
-ConcreteCreatorB : Product factoryMethod()
-Creator <|.. ConcreteCreatorA
-Creator <|.. ConcreteCreatorB
+class ConcreteCategoryAProduct1
+class ConcreteCategoryAProduct2
+class ConcreteCategoryBProduct1
+class ConcreteCategoryBProduct2
+Product <|.. ConcreteCategoryAProduct1
+Product <|.. ConcreteCategoryAProduct2
+Product <|.. ConcreteCategoryBProduct1
+Product <|.. ConcreteCategoryBProduct2
+abstract Factory
+Factory : - someMethod()
+Factory : + {abstract} Product factoryMethod()
+class ConcreteCategoryAFactory
+class ConcreteCategoryBFactory
+ConcreteCategoryAFactory : Product factoryMethod()
+ConcreteCategoryBFactory : Product factoryMethod()
+Factory <|.. ConcreteCategoryAFactory
+Factory <|.. ConcreteCategoryBFactory
+ConcreteCategoryAFactory .. ConcreteCategoryAProduct1 #blue;line.dotted;text:blue : produces
+ConcreteCategoryAFactory .. ConcreteCategoryAProduct2 #blue;line.dotted;text:blue : produces
+ConcreteCategoryBFactory .. ConcreteCategoryBProduct1 #blue;line.dotted;text:blue : produces
+ConcreteCategoryBFactory .. ConcreteCategoryBProduct2 #blue;line.dotted;text:blue : produces
 @enduml

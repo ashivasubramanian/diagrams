@@ -1,0 +1,14 @@
+@startuml
+abstract class BaseProduct
+class ConcreteProduct1
+class ConcreteProduct2
+BaseProduct <|.. ConcreteProduct1
+BaseProduct <|.. ConcreteProduct2 
+
+class Factory
+Factory : + BaseProduct create()
+Factory -> BaseProduct
+class Client
+Client -> Factory
+Client : + BaseProduct orderProduct()
+@enduml

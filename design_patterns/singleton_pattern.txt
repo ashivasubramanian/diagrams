@@ -1,0 +1,5 @@
+@startuml
+class Singleton
+Singleton : -{static} uniqueInstance
+Singleton : +{static} getInstance()
+@enduml

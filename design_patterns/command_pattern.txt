@@ -1,0 +1,16 @@
+@startuml
+interface Command
+Command : + execute()
+class ConcreteCommand1
+class ConcreteCommand2
+Command <|.. ConcreteCommand1
+Command <|.. ConcreteCommand2
+ConcreteCommand1 : - receiver
+ConcreteCommand2 : - receiver
+class Receiver1
+class Receiver2
+Receiver1 : + action()
+Receiver2 : + action()
+ConcreteCommand1 *-- Receiver1
+ConcreteCommand2 *-- Receiver2
+@enduml

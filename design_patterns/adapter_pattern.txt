@@ -1,0 +1,10 @@
+@startuml
+interface Target
+Target : + methodUsedByClient()
+class Adapter
+class Adaptee
+Target <|.. Adapter
+Adapter *- Adaptee
+Adapter : + methodUsedByClient()
+Adaptee : + specificMethod()
+@enduml

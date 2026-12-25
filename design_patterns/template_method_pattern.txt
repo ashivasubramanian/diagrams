@@ -1,0 +1,23 @@
+@startuml
+abstract AbstractClass {
+ + <<final>> templateMethod()
+ + {abstract} operation1()
+ + {abstract} operation2()
+}
+class ConcreteClass1 {
+ + operation1()
+ + operation2()
+}
+AbstractClass ..|> ConcreteClass1
+
+class ConcreteClass2 {
+ + operation1()
+ + operation2()
+}
+AbstractClass ..|> ConcreteClass2
+note right of AbstractClass::templateMethod()
+The method body is:
+operation1();
+operation2();
+end note
+@enduml

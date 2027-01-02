@@ -1,0 +1,21 @@
+@startuml
+interface Iterator {
+  + hasNext()
+  + next()
+  + remove()
+}
+class ConcreteIterator {
+ + hasNext()
+ + next()
+ + remove()
+}
+Iterator <|.. ConcreteIterator
+
+interface Collection {
+ + iterator()
+}
+class ConcreteCollection {
+ + iterator()
+}
+Collection <|.. ConcreteCollection
+@enduml

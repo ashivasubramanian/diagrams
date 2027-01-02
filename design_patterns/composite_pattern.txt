@@ -1,0 +1,19 @@
+@startuml
+interface Component {
+ + operation()
+ + add(Component)
+ + remove(Component)
+ + getChild()
+}
+class Leaf {
+ + operation()
+}
+class Composite {
+ + add(Component)
+ + remove(Component)
+ + getChild()
+ + operation()
+}
+Component <|.. Leaf
+Component <.. Composite
+@enduml
